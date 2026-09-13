@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Visitor and event check-in system for Tzu Chi Foundation Mozambique.">
+  <title>Tzu Chi Mozambique | Visitor Logbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c6b5a'/%3E%3Cpath d='M16 7c1.3 3.3 3.7 5.7 7 7-3.3 1.3-5.7 3.7-7 7-1.3-3.3-3.7-5.7-7-7 3.3-1.3 5.7-3.7 7-7Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#check-in" aria-label="Tzu Chi Mozambique Visitor Logbook home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span><strong>Tzu Chi Mozambique</strong><small>Visitor Logbook</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="nav-link active" data-view="check-in">Visitor check-in</button>
+      <button class="nav-link" data-view="admin">Staff dashboard</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="check-in" class="view active" aria-labelledby="checkin-title">
+      <div class="intro">
+        <p class="eyebrow">Welcome to our centre</p>
+        <h1 id="checkin-title">Please tell us about your visit.</h1>
+        <p>Your details help our team welcome delegations and strengthen partnerships across Mozambique.</p>
+        <div class="privacy-note"><span aria-hidden="true">●</span> Your information is used only for visitor management.</div>
+      </div>
+
+      <div class="card form-card">
+        <div id="setupNotice" class="notice warning" hidden>
+          <strong>Supabase is not connected yet.</strong>
+          Add your project URL and anon key to <code>config.js</code>, then refresh this page.
+        </div>
+        <form id="checkinForm">
+          <label class="field full">Event or visit
+            <select id="eventId" name="event_id" required>
+              <option value="">Loading available events…</option>
+            </select>
+          </label>
+          <label class="field full">Full name
+            <input name="full_name" type="text" autocomplete="name" maxlength="255" placeholder="Your full name" required>
+          </label>
+          <label class="field">Email address
+            <input name="email" type="email" autocomplete="email" maxlength="255" placeholder="name@example.org" required>
+          </label>
+          <label class="field">Organization
+            <input name="organization" type="text" autocomplete="organization" maxlength="255" placeholder="Institution or community">
+          </label>
+          <label class="field full">Visitor type
+            <select name="visitor_type" required>
+              <option value="Partner">Partner</option>
+              <option value="Donor">Donor</option>
+              <option value="Government Official">Government official</option>
+              <option value="NGO Partner">NGO partner</option>
+              <option value="Community Leader">Community leader</option>
+              <option value="VIP Guest">VIP guest</option>
+            </select>
+          </label>
+          <label class="field full">Notes <span>(optional)</span>
+            <textarea name="notes" rows="3" maxlength="1000" placeholder="Anything our team should know"></textarea>
+          </label>
+          <button id="submitButton" class="primary-button" type="submit">Complete check-in <span aria-hidden="true">→</span></button>
+          <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="success" class="view success-view" aria-labelledby="success-title">
+      <div class="success-card">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <p class="eyebrow">Check-in complete</p>
+        <h1 id="success-title">Gratitude for your visit to Tzu Chi Mozambique.</h1>
+        <p id="successDetails"></p>
+        <button id="newCheckin" class="secondary-button">Check in another visitor</button>
+      </div>
+    </section>
+
+    <section id="admin" class="view" aria-labelledby="admin-title">
+      <div class="admin-heading">
+        <div><p class="eyebrow">Staff area</p><h1 id="admin-title">Visitor overview</h1></div>
+        <button id="signOutButton" class="text-button" hidden>Sign out</button>
+      </div>
+
+      <div id="loginPanel" class="card login-card">
+        <h2>Staff sign in</h2>
+        <p>Use a staff account created in Supabase Authentication.</p>
+        <form id="loginForm">
+          <label class="field">Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="primary-button" type="submit">Sign in</button>
+          <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="dashboardPanel" hidden>
+        <div class="toolbar">
+          <label class="field">Filter by event<select id="eventFilter"><option value="">All events</option></select></label>
+          <button id="exportButton" class="secondary-button">Export CSV</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat"><span>Total visitors</span><strong id="totalVisitors">0</strong><small>Recorded check-ins</small></article>
+          <article class="stat"><span>Organizations</span><strong id="totalOrganizations">0</strong><small>Represented groups</small></article>
+          <article class="stat accent"><span>Leading visitor type</span><strong id="topVisitorType">—</strong><small>Most frequent category</small></article>
+        </div>
+        <div class="card table-card">
+          <div class="table-heading"><h2>Recent check-ins</h2><span id="recordCount">0 records</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Visitor</th><th>Organization</th><th>Type</th><th>Event</th><th>Checked in</th></tr></thead>
+              <tbody id="visitorRows"><tr><td colspan="5" class="empty">No visitor records found.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Tzu Chi Foundation Mozambique</span><span>Compassion in action</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

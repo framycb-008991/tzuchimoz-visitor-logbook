@@ -1,0 +1,35 @@
+name: Farm CI
+
+on:
+  pull_request:
+    paths:
+      - 'farm/**'
+      - '.github/workflows/farm-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'farm/**'
+      - '.github/workflows/farm-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: farm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: farm/.node-version
+          cache-dependency-path: farm/package-lock.json
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npx --no-install supabase start
+      - run: npx --no-install supabase db reset
+      - run: npx --no-install supabase test db

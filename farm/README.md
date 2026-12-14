@@ -8,4 +8,6 @@ Use a dedicated Farm Supabase project for Auth, migrations, and the `employee-si
 
 Provision staff in Farm Auth with a confirmed email alias of `<employee-number>@staff.mecuzi.invalid` and a password through your administrator workflow. Use lowercase letters, digits and hyphens for the alias prefix. Staff enter their employee number and password. The module stores its session under a dedicated browser storage key. Use synthetic accounts during integration testing.
 
+For Farm administrators, set `app_metadata.role` to `administrator` through the Farm Auth Admin API. The Administration section links to the existing visitor logbook, which keeps its own sign-in and database. When hosting Farm separately, set `VITE_VISITOR_LOGBOOK_URL` to the existing logbook URL. When hosting Farm at `/farm/` under the logbook, the default link opens the parent path.
+
 The current scaffold provides a sign-in screen and a signed-in landing view. Business workflow screens, role and record authorization, and account lifecycle features are pending. The included SQL migrations deny direct browser access to the Farm reference tables. Apply synthetic seed data only in development and CI.

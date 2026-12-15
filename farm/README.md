@@ -10,6 +10,4 @@ Use a dedicated Farm Supabase project for Auth, migrations, and the `employee-si
 
 Provision staff in Farm Auth with a confirmed email alias of `<employee-number>@staff.mecuzi.invalid` and a password through your administrator workflow. Use lowercase letters, digits and hyphens for the alias prefix. Staff enter their employee number and password. The module stores its session under a dedicated browser storage key. Use synthetic accounts during integration testing.
 
-Farm Administration uses its own visit records. Portal administrators can list and record Farm visits through the TCMS3 gateway. The legacy standalone login cannot administer Farm visits.
-
 The current scaffold provides a sign-in screen and a signed-in landing view. Business workflow screens, role and record authorization, and account lifecycle features are pending. The included SQL migrations deny direct browser access to the Farm reference tables. Apply synthetic seed data only in development and CI.

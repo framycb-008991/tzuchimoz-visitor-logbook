@@ -1,6 +1,6 @@
 # TCMS3 Farm integration
 
-Mecuzi Farm keeps its separate Supabase project. The Portal owns sign-in, passwords, recovery and global account state. Farm owns memberships, access decisions, production points and its database. Farm Administration records visits directly in the Farm project.
+Mecuzi Farm keeps its separate Supabase project. The Portal owns sign-in, passwords, recovery and global account state. Farm owns memberships, access decisions, production points and its database.
 
 ## Portal contract to confirm with Fernando
 
@@ -21,8 +21,6 @@ POST `{ operation, payload }` to the gateway. The actor is derived from the Port
 | `access.review` | Administrator-only pending queue with central UUID and version |
 | `access.decide` | Administrator-only `userId`, expected `version`, `state`, `reason` and `role` for approvals |
 | `points.read` | Approved reader or administrator, production-point names and codes for Mecuzi |
-| `visits.read` | Administrator-only list of the most recent Farm visits |
-| `visits.create` | Administrator-only `visitorName`, optional `affiliation`, `visitedOn` (ISO date), and stable UUID `requestId` |
 
 `reader` is the narrow initial Farm role. `administrator` can review and decide reader access and read production points. Decisions and audit events share a transaction. The protected System Owner manages administrator access. Ordinary administrators cannot change the protected owner binding or decide their own access. Bootstrap the single owner binding only through reviewed, audited database maintenance after Fernando's exact issuer and UUID are verified. Administrative operations are available through the gateway and still need Portal review controls. Other Farm submodules need their own capability and record-scope mapping before activation.
 

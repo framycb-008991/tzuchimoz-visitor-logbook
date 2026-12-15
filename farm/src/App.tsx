@@ -1,14 +1,20 @@
 import { createClient, type Session } from '@supabase/supabase-js'
 import { useEffect, useState, type FormEvent } from 'react'
+import PortalFarm from './PortalFarm'
 
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 const visitorLogbookUrl = import.meta.env.VITE_VISITOR_LOGBOOK_URL || '../'
-const farm = url && key ? createClient(url, key, {
+const standalone = import.meta.env.VITE_FARM_MODE === 'standalone'
+const farm = standalone && url && key ? createClient(url, key, {
   auth: { storageKey: 'mecuzi-farm-session', detectSessionInUrl: false },
 }) : null
 
 export default function App() {
+  return standalone ? <StandaloneFarm /> : <PortalFarm />
+}
+
+function StandaloneFarm() {
   const [session, setSession] = useState<Session | null>(null)
   const [working, setWorking] = useState(false)
   const [message, setMessage] = useState('')

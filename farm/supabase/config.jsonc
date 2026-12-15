@@ -7,7 +7,8 @@
   "project_id": "mecuzi-digital-farm",
 
   "functions": {
-    "employee-sign-in": { "verify_jwt": false }
+    "employee-sign-in": { "verify_jwt": false },
+    "tcms-farm": { "verify_jwt": false }
   },
 
   "api": {

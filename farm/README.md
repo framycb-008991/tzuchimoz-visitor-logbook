@@ -4,6 +4,8 @@ This standalone department module lives under `farm/`. Build it from this direct
 
 ## Farm Supabase setup
 
+The default build is TCMS3 Portal mode. See [TCMS integration](TCMS-INTEGRATION.md) for the gateway and broker contract. The instructions below describe the pre-integration standalone test setup. To use that setup deliberately in an isolated test environment, set `VITE_FARM_MODE=standalone` and set the test Edge Function secret `FARM_ENABLE_LEGACY_LOGIN=true`.
+
 Use a dedicated Farm Supabase project for Auth, migrations, and the `employee-sign-in` Edge Function. In `.env.local`, set the Farm project URL and publishable key from `.env.example`. Apply migrations from this directory to the Farm project and deploy `employee-sign-in`. Disable public signup in hosted Auth settings and keep the Auth password endpoint rate limit enabled. The Edge Function relays that limit and returns generic credential errors.
 
 Provision staff in Farm Auth with a confirmed email alias of `<employee-number>@staff.mecuzi.invalid` and a password through your administrator workflow. Use lowercase letters, digits and hyphens for the alias prefix. Staff enter their employee number and password. The module stores its session under a dedicated browser storage key. Use synthetic accounts during integration testing.

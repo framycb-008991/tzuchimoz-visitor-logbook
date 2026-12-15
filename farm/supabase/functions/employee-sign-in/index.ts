@@ -6,6 +6,9 @@ const headers = {
 }
 
 Deno.serve(async (request) => {
+  if (Deno.env.get('FARM_ENABLE_LEGACY_LOGIN') !== 'true') {
+    return new Response(null, { status: 404 })
+  }
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers })
   const respond = (body: unknown, status: number) => Response.json(body, { status, headers })
   if (request.method !== 'POST') return respond({ error: 'Method not allowed' }, 405)

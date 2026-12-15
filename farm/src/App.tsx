@@ -4,7 +4,6 @@ import PortalFarm from './PortalFarm'
 
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
-const visitorLogbookUrl = import.meta.env.VITE_VISITOR_LOGBOOK_URL || '../'
 const standalone = import.meta.env.VITE_FARM_MODE === 'standalone'
 const farm = standalone && url && key ? createClient(url, key, {
   auth: { storageKey: 'mecuzi-farm-session', detectSessionInUrl: false },
@@ -55,12 +54,6 @@ function StandaloneFarm() {
       {!farm ? <p>Farm sign-in is awaiting its Supabase configuration.</p> : session ? (
         <>
           <p>You are signed in to Mecuzi Farm.</p>
-          {session.user.app_metadata.role === 'administrator' && (
-            <section aria-labelledby="administration-heading">
-              <h2 id="administration-heading">Administration</h2>
-              <p><a href={visitorLogbookUrl}>Open visitor logbook</a></p>
-            </section>
-          )}
           <button onClick={signOut}>Sign out</button>
         </>
       ) : (

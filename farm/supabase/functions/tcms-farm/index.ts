@@ -1,4 +1,4 @@
-const operations = new Set(['access.status', 'access.request', 'access.review', 'access.decide', 'points.read'])
+const operations = new Set(['access.status', 'access.request', 'access.review', 'access.decide', 'points.read', 'visits.read', 'visits.create'])
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const centralDenials = new Set(['PASSWORD_CHANGE_REQUIRED', 'ACCOUNT_DISABLED', 'GLOBAL_LOCKED'])
 const localDenials = new Set(['ACCESS_PENDING', 'ACCESS_DENIED', 'GLOBAL_LOCKED'])
@@ -52,7 +52,8 @@ Deno.serve(async (request) => {
       return fail('SERVICE_UNAVAILABLE', 503)
     }
 
-    const result = await fetch(`${farmUrl}/rest/v1/rpc/tcms3_dispatch`, {
+    const rpc = body.operation.startsWith('visits.') ? 'tcms3_visits' : 'tcms3_dispatch'
+    const result = await fetch(`${farmUrl}/rest/v1/rpc/${rpc}`, {
       method: 'POST',
       headers: { apikey: farmKey!, authorization: `Bearer ${farmKey}`, 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(5000),
